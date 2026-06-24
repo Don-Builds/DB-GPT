@@ -338,8 +338,6 @@ class MilvusStore(VectorStoreBase):
                 CollectionSchema,
                 DataType,
                 FieldSchema,
-                Function,
-                FunctionType,
                 connections,
                 utility,
             )
@@ -397,6 +395,8 @@ class MilvusStore(VectorStoreBase):
         fields.append(FieldSchema(props_field, DataType.JSON))
         schema = CollectionSchema(fields)
         if self.is_support_full_text_search():
+            from pymilvus import Function, FunctionType
+
             bm25_fn = Function(
                 name="text_bm25_emb",
                 input_field_names=[self.text_field],
